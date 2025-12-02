@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+</head>
+<body>
+    <p id="attempts" class="attempts">Attempts: 0</p>
+    <h1 class="title">Try to guess the number I am thinking of (1-100)</h1>
+    <h2 class="guide" id="guide"></h2>
+    <input type="number" placeholder="Number" class="input" id="input">
+    <button class="button" onclick="guess()" id="button">Guess</button>
+    <button class="play-again" id="play-again" onclick="playagain()">PLAY AGAIN!</button>
+
+    <style>
+        .title{
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+        }
+
+        .guide{
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+        }
+
+        .input{
+            margin: auto;
+            display: flex;
+            justify-content: center;
+            
+        }
+
+        .button{
+            display: flex;
+            margin: auto;
+            justify-content: center;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .attempts{
+            font-family: Arial, Helvetica, sans-serif;
+        }
+    </style>
+
+
+<script>
+    let guide = document.getElementById("guide")
+    let input = document.getElementById("input")
+    let randomNumber = Math.floor(Math.random() * 100) + 1;
+    let attempts = document.getElementById("attempts")
+    let button = document.getElementById("button")
+    let againButton = document.getElementById("play-again")
+    againButton.style.opacity = 0
+    let attemptsNum = 0
+    function guess(){
+      attemptsNum += 1
+      attempts.textContent = "Attempts: " + attemptsNum
+
+      let num = parseInt(input.value)
+      if (num<randomNumber){
+        guide.textContent = "Too small."
+      } else if(num> randomNumber){
+        guide.textContent = "Too big."
+      } else if ( num === randomNumber){
+        guide.textContent = "Good job, that was my number!"
+        gameOver()
+      } else{
+        guide.textContent = "Error occured."
+      }
+      input.value = ""
+    
+
+
+
+      
+    }
+
+     function playagain(){
+         button.style.opacity = 1
+         againButton.style.opacity = 0
+         attemptsNum = 0
+         attempts.textContent = "Attempts: 0"
+
+         randomNumber = Math.floor(Math.random() * 100) + 1;
+         guide.textContent = ""
+    }
+
+    function gameOver(){
+       button.style.opacity = 0
+       againButton.style.opacity = 1
+    }
+</script>
+
+
+</body>
+</html>
